@@ -496,6 +496,7 @@
   var $ = function (id) { return document.getElementById(id); };
   // Version and changelog. Add the newest version at the top when the code changes.
   var CHANGELOG = [
+    { v: '1.9.10', date: '2026-12-07', items: [ 'Nature of Complaint choices are now in alphabetical order, in the app and in the Sheet (the Lists tab column is sorted once).' ] },
     { v: '1.9.9', date: '2026-12-07', items: [ 'New Nature of Complaint choice: "Request for Updates on Disaster-Related Incidents" (added to the Lists tab and the dropdowns).' ] },
     { v: '1.9.8', date: '2026-11-24', items: [ 'Activity log: the Information Officer II now sees everyone with an account in the user dropdown too (before, only the Administrator did).' ] },
     { v: '1.9.7', date: '2026-11-24', items: [ 'Activity log: choosing a user in the dropdown now also shows the entries that name that person in the details (for example Encoded By typed in the Sheet), not only entries made under their own login.' ] },
@@ -1060,7 +1061,7 @@
       '<label class="f">Transaction number' + inp('rfTxn', r.txn || '', 'text', 'required placeholder="e.g. FB-CFMC-RO-20261112-1"') + '</label>' +
       '<label class="f">Platform' + selOther('rfPlatform', S.lists.platforms, r.platform, 'Type the platform') + '</label>' +
       '<label class="f w2">Sender' + inp('rfSender', r.sender || '', 'text', 'required') + '</label>' +
-      '<label class="f">Nature of complaint' + selOther('rfNature', S.lists.natures || [], r.nature, 'Type the nature of complaint') + '</label>' +
+      '<label class="f">Nature of complaint' + selOther('rfNature', (S.lists.natures || []).slice().sort(function (a, b) { return String(a).toLowerCase() < String(b).toLowerCase() ? -1 : 1; }), r.nature, 'Type the nature of complaint') + '</label>' +
       '<label class="f w3">Complaint / request / comment<textarea class="in" id="rfConcern" rows="4">' + esc(r.concern || '') + '</textarea></label>' +
       '<div class="sect">Routing and deadline</div>' +
       '<label class="f">Classification' + sel('rfClass', S.lists.classes.map(function (c) { return c.name; }), r.classification, true) + '</label>' +
